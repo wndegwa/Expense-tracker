@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div>
+      <header>
+        <div class="site-name">
+          <div></div>
+          <h1>Spendly</h1>
+        </div>
+        <div><p class="date">date now</p></div>
+      </header>
+
+      <main>
+        <div class="transaction-type">
+          <div class="balance">
+            <p class="category">Balance</p>
+            <p><span class="balance-amt">$000</span></p>
+          </div>
+          <div class="income">
+            <p class="category">Income</p>
+            <p><span class="income-amt">$000</span></p>
+          </div>
+          <div class="expenses">
+            <p class="category">Expenses</p>
+            <p><span class="expenses-amt">$000</span></p>
+          </div>
+        </div>
+
+        <!-- add transaction -->
+        <div class="new-transaction-category">
+          <form>
+            <h2>Add transaction</h2>
+            <div class="expense-income">
+              <button
+                type="button"
+                id="expense-form"
+                class="selected"
+                aria-pressed="true"
+              >
+                Expense
+              </button>
+              <button type="button" id="income-form" aria-pressed="false">
+                Income
+              </button>
+            </div>
+            <input
+              type="hidden"
+              name="type"
+              id="transaction-type-input"
+              value="expense"
+            />
+
+            <div class="description-div">
+              <label for="description">Description</label>
+              <input
+                type="text"
+                name="description"
+                id="description"
+                placeholder="e.g. Lunch"
+              />
+            </div>
+
+            <div class="ammount-date">
+              <div class="ammount-date-one">
+                <label for="ammount">Amount *</label>
+                <input
+                  type="number"
+                  name="ammount"
+                  required
+                  id="ammount"
+                  placeholder="0.00"
+                />
+              </div>
+              <div class="ammount-date-two">
+                <p id="date">Date</p>
+                <div><p id="date-input"></p></div>
+              </div>
+            </div>
+
+            <div class="select-category">
+              <label for="category">Category </label>
+              <select name="category" id="category" required>
+                <option value="" selected disabled>Select category</option>
+                <option value="food">Food</option>
+                <option value="bills">Bills</option>
+                <option value="fun">Fun</option>
+                <option value="transport">Transport</option>
+              </select>
+            </div>
+
+            <button type="submit" id="add-transaction">Add transaction</button>
+          </form>
+
+          <!-- spending by category -->
+          <div class="spending-category">
+            <h2>Spending by category</h2>
+            <p class="spending-total">Percent of total expenses</p>
+            <ul class="category-breakdown" aria-live="polite"></ul>
+          </div>
+        </div>
+
+        <!-- Transactions -->
+        <div class="transaction">
+          <div class="transaction-one">
+            <h2>Transaction</h2>
+            <button type="button" id="clear-all">Clear all</button>
+          </div>
+          <input
+            type="text"
+            id="search-transaction"
+            placeholder="Search transactions..."
+          />
+          <div class="transaction-two">
+            <button id="all">All</button>
+            <button id="food">Food</button>
+            <button id="transport">Transport</button>
+            <button id="bills">Bills</button>
+            <button id="fun">Fun</button>
+            <button id="income">Income</button>
+          </div>
+          <div class="list">
+            <ul></ul>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
